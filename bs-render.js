@@ -12,7 +12,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function isV(k){return /\.mp4$/i.test(k)||/^v:/.test(k)}
 /* Half screen creatives (window.BSH): i:ID = image in Google Drive; g: = image and v: = video on GitHub via jsDelivr (Monday asset id or Drive id as file name) */
 /* GitHub media is split over two small branches because jsDelivr serves at most 50MB per package: GH = numbered (monday) files, images, posters and full screen gh: files; GHD = half screen videos named by Drive id */
-var GH='https://cdn.jsdelivr.net/gh/danbell4265/30sg-brand-showcase@c63efc5/',GHD='https://cdn.jsdelivr.net/gh/danbell4265/30sg-brand-showcase@cb00e74/';function gh(id){return /^\d+$|\./.test(id)}
+var GH='https://cdn.jsdelivr.net/gh/danbell4265/30sg-brand-showcase@c7b12c7/',GHD='https://cdn.jsdelivr.net/gh/danbell4265/30sg-brand-showcase@cb00e74/';function gh(id){return /^\d+$|\./.test(id)}
 function U(b,k){if(!b||!b.h)return F(k);var id=k.slice(2),c=k.charAt(0);if(c==='g')return GH+'i/'+id+(id.indexOf('.')<0?'.jpg':'');return c==='v'?(/^\d+$/.test(id)?GH:GHD)+'v/'+id+'.mp4':'https://lh3.googleusercontent.com/d/'+id+'=w1600'}
 function T(k){var id=k.slice(2);return gh(id)?GH+'i/p'+id+'.jpg':'https://lh3.googleusercontent.com/d/'+id+'=w800'}
 function FB(k){var id=k.slice(2);return gh(id)?(k.charAt(0)==='v'?T(k):U({h:1},k)):'https://drive.google.com/thumbnail?id='+id+'&sz=w1600'}
